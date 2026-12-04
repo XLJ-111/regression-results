@@ -1,0 +1,16 @@
+# 原始微观数据：受版权与使用协议约束，禁止上传
+*.dta
+*.csv
+*样本*.xlsx
+五变量回归结果.xlsx
+
+# 临时文件与缓存
+.workbuddy/
+figs/
+figs5/
+_inspect.json
+demo_*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

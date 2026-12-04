@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作速查：让我帮你跑 Python / Stata</title>
+<style>
+  :root { --ink:#1f2328; --muted:#5f6b7a; --line:#e3e8ef; --bg:#f6f8fb; --card:#ffffff; --accent:#185fa5; --ok:#0f6e56; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 20px 64px; background:var(--bg); color:var(--ink);
+         font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif; line-height:1.75; }
+  .wrap { max-width: 860px; margin:0 auto; }
+  h1 { font-size:24px; font-weight:600; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 26px; }
+  h2 { font-size:17px; font-weight:600; margin:30px 0 12px; padding-left:11px; border-left:3px solid var(--accent); }
+  h3 { font-size:15px; font-weight:600; margin:18px 0 8px; }
+  p { margin:8px 0; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:6px 0; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; background:#fafbfd; }
+  .tag { display:inline-block; padding:1px 9px; border-radius:20px; font-size:12px; font-weight:500; }
+  .yes { background:#e1f5ee; color:var(--ok); }
+  .no  { background:#f1efe8; color:#5f5e5a; }
+  .warn{ background:#faeeda; color:#854f0b; }
+  pre { background:#f4f6f9; border:1px solid var(--line); border-radius:8px; padding:13px 15px;
+        overflow-x:auto; font-family: Consolas, "Courier New", monospace; font-size:13px; line-height:1.6; margin:10px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size:13px; background:#f0f3f7; padding:1px 5px; border-radius:4px; }
+  ol, ul { margin:8px 0; padding-left:22px; font-size:14px; }
+  li { margin:5px 0; }
+  .lead { background:#e6f1fb; border:1px solid #b5d4f4; border-radius:12px; padding:16px 20px; font-size:14px; }
+  .note { color:var(--muted); font-size:13px; }
+  .foot { margin-top:34px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>操作速查：让我帮你跑 Python / Stata</h1>
+<p class="sub">基于 2026-11-13 对本机的实际探测 · 工作目录 C:\Users\20928\WorkBuddy\2026-11-13-16-40-46</p>
+
+<div class="lead">
+<strong>一句话结论：</strong>Python 我可以直接操作，你什么都不用配置；Stata 我不能直接点它的图形界面，但能生成 <code>.do</code> 脚本、调用命令行批处理，或在装好 Stata 16+ 后通过 PyStata 由 Python 驱动它。本机目前<strong>没有检测到 Stata 安装</strong>。
+</div>
+
+<h2>一、本机实测环境</h2>
+<div class="card">
+<table>
+<tr><th>项目</th><th>状态</th><th>说明</th></tr>
+<tr><td>托管 Python 3.13.14</td><td><span class="tag yes">可直接用</span></td><td>已实跑脚本，能读写本地文件、输出结果</td></tr>
+<tr><td>系统 Python 3.12.6（D:\python）</td><td><span class="tag warn">可用但空</span></td><td>pandas / numpy / statsmodels 等均未安装</td></tr>
+<tr><td>Stata</td><td><span class="tag no">未安装</span></td><td>Program Files、D 盘、注册表均未找到</td></tr>
+<tr><td>Anaconda / Miniconda</td><td><span class="tag no">未安装</span></td><td>—</td></tr>
+</table>
+<p class="note">补充：本机命令行缺少部分 Unix 工具（head / dirname 等），但 Python 解释器本身运行正常。</p>
+</div>
+
+<h2>二、路径 A｜最省事：全部交给 Python（推荐）</h2>
+<div class="card">
+<ol>
+<li>把数据文件（<code>.dta</code> / <code>.csv</code> / <code>.xlsx</code>）放进当前工作目录，或直接告诉我绝对路径。</li>
+<li>用一句话说清需求，例如：<em>“用 demo_data.csv 做 y 对 x 的回归，输出系数、标准误、t 值、R²，并画散点拟合图”</em>。</li>
+<li>我写脚本 → 在本机执行 → 把结果表、图、解读给你；你说“换成固定效应 / 加稳健标准误”，我继续改、继续跑。</li>
+</ol>
+<p><strong>关键点：</strong>即使没有 Stata 软件，装了 <code>pyreadstat</code> 之后我也能直接读 <code>.dta</code> 文件，用 statsmodels / linearmodels 完成绝大多数实证工作（OLS、面板固定效应、DID、IV、logit 等）。</p>
+<p class="note">需要装的包我会放进隔离虚拟环境，不会污染你的 D:\python。</p>
+</div>
+
+<h2>三、路径 B｜坚持用 Stata</h2>
+<div class="card">
+<h3>方式 1：我写 .do，你运行（最稳，任何版本都行）</h3>
+<pre>在 Stata 命令窗口：
+do "C:\Users\20928\WorkBuddy\2026-11-13-16-40-46\analysis.do"
+
+或用 Windows 批处理（无需开界面）：
+"C:\Program Files\Stata18\StataMP-64.exe" /b do "C:\Users\20928\WorkBuddy\2026-11-13-16-40-46\analysis.do"</pre>
+<p>运行后把生成的 <code>analysis.log</code> 或结果表放回工作目录（或直接贴给我），我来解读、查错、改代码，形成闭环。</p>
+<p class="note">批处理参数各版本可能是 <code>/b</code> 或 <code>-b</code>，按你安装的 Stata 版本为准；上面的路径需替换为实际安装路径。</p>
+
+<h3>方式 2：PyStata 桥接（Stata 16+，自动化程度最高）</h3>
+<pre>pip install stata_setup
+
+import stata_setup
+stata_setup.config("C:/Program Files/Stata18", "mp")   # mp / se / be 按版本选
+from pystata import stata
+stata.run('use "data.dta", clear')
+stata.run('regress y x, vce(robust)')</pre>
+<p>配好之后，我用 Python 就能直接把命令送进你的 Stata 引擎并取回结果，效果上等同于“我在操作 Stata”，全程不需要你手动点任何东西。</p>
+
+<h3>方式 3：Stata 内嵌 Python（Stata 16+）</h3>
+<p>在 <code>.do</code> 文件里写 <code>python:</code> 代码块，让 Stata 调用 Python 做数据处理，再把结果送回 Stata。适合已有 do 文件体系、只想局部增强的情况。</p>
+
+<p class="note"><strong>前提与边界：</strong>Stata 是商业软件，安装与许可需要你自己完成，我不能替你安装或绕过授权。本机目前没装，所以路径 B 现在还跑不通；路径 A 不受影响。</p>
+</div>
+
+<h2>四、路径 C｜一次性把 Python 分析环境备好（可选）</h2>
+<div class="card">
+<pre>C:\Users\20928\.workbuddy\binaries\python\versions\3.13.12\python.exe -m venv C:\Users\20928\.workbuddy\binaries\python\envs\default
+
+C:\Users\20928\.workbuddy\binaries\python\envs\default\Scripts\pip.exe install pandas numpy statsmodels linearmodels matplotlib openpyxl pyreadstat</pre>
+<p class="note">这一步也可以不做——你只要说一句“帮我把环境装好”，我会自己执行并验证。pyreadstat 专门用来读写 Stata 的 .dta / .dta 标签。</p>
+</div>
+
+<h2>五、刚才的真实执行结果（证明能跑）</h2>
+<div class="card">
+<p>我用托管 Python 跑了一个不依赖任何第三方包的一元 OLS 演示，生成 <code>demo_data.csv</code> 并写出 <code>demo_result.txt</code>：</p>
+<pre>样本量 N            = 20
+斜率 b1             = 0.7823
+斜率标准误 se(b1)   = 0.0254
+t 值                = 30.850
+截距 b0             = 2.2005  (se = 0.3038)
+R-squared           = 0.9814</pre>
+<p class="note">脚本：<code>demo_ols.py</code>。这就是“我直接在你机器上执行代码”的实际效果。</p>
+</div>
+
+<h2>六、能力与边界</h2>
+<div class="card">
+<ul>
+<li>能：读写本机文件、执行 Python 命令、装隔离依赖、生成并运行脚本、产出表格与图、生成 Stata .do 文件、调用命令行批处理。</li>
+<li>不能：替你点 Stata 图形界面的菜单、替你安装或授权商业软件。</li>
+<li>涉及系统级改动时，可能会弹出授权确认，需要你点同意。</li>
+<li>数据默认只在本机处理，不会上传，除非你明确要求。</li>
+</ul>
+</div>
+
+<p class="foot">下次直接把数据丢进工作目录，然后说你要做什么就行。</p>
+
+</div>
+</body>
+</html>

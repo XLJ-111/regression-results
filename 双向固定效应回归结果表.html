@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表1 双向固定效应基准回归结果</title><style>
+*{box-sizing:border-box}
+body{margin:0;padding:44px 18px 70px;background:#ffffff;color:#000000;
+ font-family:"Times New Roman","SimSun","Songti SC",serif;
+ font-size:15px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto}
+.cap{text-align:center;font-size:16px;font-weight:700;margin:0 0 16px;
+ font-family:"SimSun","Songti SC",serif;letter-spacing:1px}
+table{width:100%;border-collapse:collapse;margin:0 auto;
+ font-family:"Times New Roman","SimSun",serif;font-size:14.5px;
+ font-variant-numeric:tabular-nums}
+thead tr.grp th{border-top:1.6px solid #000;border-bottom:none;
+ padding:5px 6px 4px;font-weight:400;text-align:center;white-space:nowrap}
+thead tr.grp th.blank{border-top:1.6px solid #000}
+thead tr.grp span.g{display:inline-block;min-width:52px;padding:0 10px 2px;
+ border-bottom:1px solid #000}
+thead tr.no th{border-bottom:1.3px solid #000;padding:5px 6px 6px;
+ font-weight:400;text-align:center;white-space:nowrap}
+thead tr.no th.blank{text-align:left}
+tbody td{padding:4px 6px;border:none;text-align:center;white-space:nowrap}
+tbody td.lb{text-align:left;padding-left:2px}
+tbody tr.coef td.lb{font-weight:400}
+tbody tr.se td{padding-top:0;padding-bottom:5px;font-size:14px}
+tbody tr.fit td{font-size:14px;padding:3px 6px}
+tbody tr.last td{border-bottom:1.6px solid #000;padding-bottom:7px}
+.notes{margin:11px 0 0;font-size:12.5px;line-height:1.8;text-align:left;
+ font-family:"SimSun","Songti SC",serif;color:#000}
+@media print{
+ body{padding:0;font-size:12pt}
+ @page{size:A4;margin:2.4cm}
+}
+</style></head>
+<body><div class="wrap">
+<p class="cap">表 1　双向固定效应基准回归结果</p>
+<table><thead><tr class='grp'><th class='blank'></th><th colspan='4'><span class='g'>ROA</span></th><th><span class='g'>TobinQ</span></th></tr><tr class='no'><th class='blank'>变量</th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th></tr></thead><tbody><tr class='coef'><td class='lb'>Lev</td><td>-0.1535***</td><td>-0.1744***</td><td>-0.1776***</td><td>-0.1691***</td><td>0.5030***</td></tr><tr class='se'><td class='lb'></td><td>(0.0038)</td><td>(0.0038)</td><td>(0.0036)</td><td>(0.0034)</td><td>(0.0770)</td></tr><tr class='coef'><td class='lb'>Size</td><td>—</td><td>0.0164***</td><td>0.0142***</td><td>0.0138***</td><td>-0.5760***</td></tr><tr class='se'><td class='lb'></td><td></td><td>(0.0009)</td><td>(0.0008)</td><td>(0.0008)</td><td>(0.0238)</td></tr><tr class='coef'><td class='lb'>Growth</td><td>—</td><td>—</td><td>0.0401***</td><td>0.0379***</td><td>0.1340***</td></tr><tr class='se'><td class='lb'></td><td></td><td></td><td>(0.0010)</td><td>(0.0010)</td><td>(0.0132)</td></tr><tr class='coef'><td class='lb'>Cashflow</td><td>—</td><td>—</td><td>—</td><td>0.1923***</td><td>1.1812***</td></tr><tr class='se'><td class='lb'></td><td></td><td></td><td></td><td>(0.0063)</td><td>(0.1023)</td></tr><tr class='fit'><td class='lb'>控制变量</td><td>否</td><td>是</td><td>是</td><td>是</td><td>是</td></tr><tr class='fit'><td class='lb'>年份固定效应</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr><tr class='fit'><td class='lb'>企业固定效应</td><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td></tr><tr class='fit'><td class='lb'>样本量</td><td>59,234</td><td>59,234</td><td>59,129</td><td>59,129</td><td>59,133</td></tr><tr class='fit last'><td class='lb'>R²</td><td>0.1414</td><td>0.1626</td><td>0.2399</td><td>0.2837</td><td>0.1141</td></tr></tbody></table>
+<p class="notes">注：***、**、* 分别表示在 1%、5%、10% 的水平上显著；括号内为企业层面聚类的稳健标准误；所有列均控制年份与企业固定效应（双向固定效应模型）；R² 为双向固定效应模型的组内 R²。</p>
+</div></body></html>
