@@ -20,6 +20,11 @@ regression-results/
 └── NOTICE.md
 ```
 
+## 技术栈
+
+Python 3.13 · pandas · numpy · statsmodels · linearmodels · pyreadstat ·
+matplotlib · openpyxl；Stata（`reghdfe` / `esttab`）为等价复现。
+
 ## 快速开始
 
 ```bash
