@@ -1,0 +1,8 @@
+# 复现环境（Python 3.13 实测）
+pandas>=2.2
+numpy>=1.26
+pyreadstat>=1.2
+matplotlib>=3.8
+openpyxl>=3.1
+statsmodels>=0.14
+linearmodels>=4.0

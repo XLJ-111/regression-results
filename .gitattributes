@@ -1,0 +1,5 @@
+# GitHub 语言统计：HTML 是内嵌图片的报告，不是源码；只按 Python 代码判定主语言
+*.html linguist-detectable=false
+*.xlsx linguist-detectable=false
+*.do linguist-detectable=false
+*.md linguist-documentation=true
